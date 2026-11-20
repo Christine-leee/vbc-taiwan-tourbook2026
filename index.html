@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=' js';</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VBC Taiwan">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Vienna Brass Connection · Taiwan Tour 2026</title>
+<style>
+  :root{
+    --ink:#14213d; --ink2:#38445e; --muted:#5f6a82; --line:#e2e5ec;
+    --bg:#f6f4ef; --card:#fff; --brass:#b8862b; --brass-soft:#f6edda;
+    --red:#b23a3a; --red-soft:#fbeceb; --green:#2f7a55; --green-soft:#e3f2e9;
+    --blue-soft:#eaeef6; --navh:64px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    font-size:17px;line-height:1.55}
+  a{color:inherit}
+  b,strong{font-weight:700}
+
+  /* ---------- Header ---------- */
+  header{position:relative;overflow:hidden;color:#fff;padding:20px 22px 18px;
+    background:radial-gradient(120% 90% at 100% 0%, rgba(255,70,31,.28) 0%, rgba(255,70,31,0) 55%),
+               linear-gradient(160deg,#1a2a4d 0%,#101a33 100%)}
+  header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+    background:linear-gradient(90deg,#ff461f 0%,#ff461f 35%,rgba(255,70,31,0) 100%)}
+  .hd-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header .logo{width:150px;height:auto;display:block}
+  header .tour{text-align:right;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#aeb8cf;line-height:1.35}
+  header .tour b{color:#fff;font-size:15px;letter-spacing:.12em}
+  .hd-main{margin-top:26px}
+  header .welcome-zh{font-size:15px;font-weight:700;letter-spacing:.35em;color:#ff7a5c;margin-bottom:6px}
+  header h1.welcome{font-size:40px;line-height:1.02;margin:0;font-weight:800;letter-spacing:-.02em}
+  header .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  header .chips span{font-size:13px;font-weight:600;color:#dfe5f1;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 10px}
+  header .chips span:first-child{background:#ff461f;border-color:#ff461f;color:#fff}
+  .offline-pill{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:700;
+    padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#dfe5f1}
+  .offline-pill.ok{background:#2f7a55;border-color:#2f7a55;color:#fff}
+  .offline-pill[hidden]{display:none}
+  header .clock{margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#aeb8cf}
+  header .clock b{color:#fff;font-size:16px}
+  header .clock i{font-style:normal;margin:0 4px;opacity:.5}
+  .bring{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px}
+  .bring .bt{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .bring ul{margin:0;padding-left:20px}
+  .bring li{margin:4px 0;font-size:16px}
+  .plate{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:18px;letter-spacing:.06em;
+    background:#fff8e1;border:2px solid var(--ink);border-radius:8px;padding:2px 10px}
+  .plate.tba{border-style:dashed;color:var(--muted);font-family:inherit;font-size:14px;letter-spacing:0;font-weight:700}
+  .near{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .near:first-child{border-top:0;padding-top:0}
+  .near .nx{flex:1}
+  .near .nx b{display:block;font-size:17px}
+  .near .nx span{font-size:14px;color:var(--muted)}
+  .near .maplink{margin:0;padding:9px 12px;font-size:14px;flex:0 0 auto}
+
+  /* ---------- Bottom navigation ---------- */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:env(safe-area-inset-bottom);
+    box-shadow:0 -4px 16px rgba(20,33,61,.06)}
+  nav button{border:0;background:none;font:inherit;color:var(--muted);height:var(--navh);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;position:relative}
+  nav button .i{width:23px;height:23px;display:block}
+  nav button .dn{font-size:21px;font-weight:800;line-height:23px;height:23px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  nav button .l{font-size:11.5px;font-weight:700;line-height:1.1;letter-spacing:.02em}
+  nav button{color:#8a93a8}
+  nav button.active{color:var(--ink)}
+  nav button.active .l{color:#ff461f}
+  nav button.active:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:0 0 3px 3px;background:#ff461f}
+  nav button:nth-child(3){border-right:1px solid var(--line)}
+
+  main{max-width:640px;margin:0 auto;padding:20px 16px calc(var(--navh) + 40px + env(safe-area-inset-bottom))}
+  section.panel{display:block;padding-bottom:28px;margin-bottom:28px;border-bottom:3px solid var(--line)}
+  .js section.panel{display:none;border:0;margin:0;padding:0}
+  .js section.panel.active{display:block}
+  nav{display:none !important}
+  .js nav{display:grid !important}
+  .clock{display:none}
+  .js .clock{display:block}
+
+  /* ---------- Day heading ---------- */
+  .dayno{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+  h2{font-size:26px;line-height:1.2;margin:2px 0 4px}
+  .lead{font-size:17px;color:var(--ink2);margin:0 0 18px}
+  h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;font-weight:700}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+
+  /* ---------- At a glance ---------- */
+  .glance{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .glance .row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+  .glance .row:first-child{border-top:0}
+  .glance .gt{flex:0 0 64px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+  .glance .gx{font-size:17px;line-height:1.35}
+  .glance .gx small{display:block;font-size:14px;color:var(--muted)}
+  .glance .row.hl{background:var(--brass-soft)}
+  .glance .row.warn{background:var(--red-soft)}
+  .glance .row.warn .gt,.glance .row.warn .gx b{color:var(--red)}
+
+  /* ---------- Venue ---------- */
+  .venue .vlabel{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .venue .vname{font-size:19px;font-weight:700;line-height:1.3;margin-top:2px}
+  .venue .vzh{font-size:17px;color:var(--ink2)}
+  .venue .vnote{font-size:15px;color:var(--muted);margin-top:4px}
+
+  .maplink{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:12px 14px;border-radius:12px;
+    background:var(--ink);color:#fff !important;text-decoration:none;font-size:16px;font-weight:700}
+
+  /* ---------- Alert / info ---------- */
+  .alert{background:var(--red-soft);border:1px solid #efcdc8;border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin:0 0 18px;font-size:17px;color:#5e1d1d}
+  .alert .t{font-weight:800;color:var(--red);font-size:18px;display:block;margin-bottom:4px}
+  .stay{background:var(--blue-soft);border-radius:16px;padding:18px;margin-top:22px}
+  .stay .vlabel{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .stay .vname{font-size:18px;font-weight:700;margin-top:2px}
+
+  /* ---------- Timeline ---------- */
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{display:grid;grid-template-columns:66px 1fr;column-gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .tl li:first-child{border-top:0;padding-top:4px}
+  .tl .t{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;line-height:1.25}
+  .tl .t span{display:block;font-weight:600;color:var(--muted);font-size:14px;margin-top:2px}
+  .tl .w{font-size:17px;line-height:1.4}
+  .tl .w .n{display:block;color:var(--muted);font-size:15px;margin-top:4px;line-height:1.45}
+  .tl .w .ic{margin-right:4px}
+  .tl li .w .n{font-weight:400}
+  .tl li.key .w{font-weight:700}
+  .tl li.key .t{color:var(--brass)}
+  .tl li.bus .w{font-weight:700}
+  .tl li.warn{background:var(--red-soft);border-radius:12px;padding:14px 12px;margin:6px -12px;border-top:0}
+  .tl li.warn + li{border-top:0}
+  .tl li.warn .t,.tl li.warn .w{color:var(--red)}
+  .tl li.warn .w .n{color:#7a2a2a}
+  .tl li.now{background:var(--green-soft);border-radius:12px;padding:14px 12px;margin:6px -12px;border-top:0;box-shadow:inset 4px 0 0 var(--green)}
+  .tl li.now + li{border-top:0}
+  .tl li.now .t{color:var(--green)}
+  .tl li.past{opacity:.45}
+  .tl .t .badge{margin:4px 0 0;display:inline-block}
+  .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;vertical-align:2px;margin-left:6px}
+  .badge.now{background:var(--green);color:#fff}
+  .inline-map{display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+
+  /* ---------- Meals ---------- */
+  .meals{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .meals .row{display:flex;gap:12px;padding:13px 18px;border-top:1px solid var(--line);align-items:baseline}
+  .meals .row:first-child{border-top:0}
+  .meals .k{flex:0 0 96px;font-size:14px;font-weight:700;color:var(--muted)}
+  .meals .v{font-size:16px}
+
+  /* ---------- Contacts ---------- */
+  .person{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+  .person .top{display:flex;gap:14px;align-items:center}
+  .avatar{flex:0 0 48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+  .person .nm{font-size:19px;font-weight:700;line-height:1.25}
+  .person .nm span{font-weight:500;color:var(--ink2);font-size:17px;margin-left:4px}
+  .person .rl{font-size:15px;color:var(--muted);margin-top:2px}
+  .person .ph{font-size:16px;margin-top:12px;font-variant-numeric:tabular-nums}
+  .person .ph.missing{color:var(--red);font-size:14px}
+  .person .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .person .star{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:6px;margin-top:6px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:700;font-size:16px;
+    border-radius:12px;padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn.call{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.off{opacity:.35;pointer-events:none}
+  .sos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sos a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+  .sos a b{display:block;font-size:32px;color:var(--red);line-height:1.1}
+  .sos a span{font-size:15px;color:var(--ink2)}
+
+  .crew{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .crew .cr{display:flex;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+  .crew .cr:first-child{border-top:0}
+  .crew .ck{flex:0 0 118px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.35}
+  .crew .ck span{display:block;font-weight:600;color:var(--muted);font-size:13px}
+  .crew .cv{font-size:16px;line-height:1.6}
+
+  .clist{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .crow{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-top:1px solid var(--line)}
+  .crow:first-child{border-top:0}
+  .crow .avatar{flex:0 0 42px;height:42px;font-size:15px}
+  .cinfo{flex:1;min-width:0}
+  .cnm{font-size:17px;font-weight:700;line-height:1.25}
+  .cnm span{font-weight:500;color:var(--ink2);font-size:15px;white-space:nowrap}
+  .crl{font-size:13.5px;color:var(--muted);margin-top:1px}
+  .cph{font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .cph.missing{color:var(--red);font-size:13px}
+  .cbtn{display:flex;gap:6px;flex:0 0 auto}
+  .ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .ib svg{width:19px;height:19px}
+  .ib.call{background:var(--green);border-color:var(--green);color:#fff}
+  .ib.off{opacity:.3;pointer-events:none}
+
+  /* ---------- Taxi cards ---------- */
+  .taxi{background:#fff;border:2px solid var(--brass);border-radius:16px;padding:20px 18px;margin-bottom:14px}
+  .taxi .when{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+  .taxi .en{font-size:17px;font-weight:700;margin-top:2px}
+  .taxi .zh{font-size:28px;font-weight:800;line-height:1.3;margin:12px 0 4px;letter-spacing:.02em}
+  .taxi .za{font-size:20px;font-weight:600;color:var(--ink2);line-height:1.4}
+  .taxi .ea{font-size:14px;color:var(--muted);margin-top:8px}
+
+  /* ---------- Taiwan ---------- */
+  .ill{width:56px;height:56px;flex:0 0 56px;display:block}
+  .ill.sm{width:30px;height:30px;flex:0 0 30px}
+  .tw-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tw-fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+  .tw-fact b{display:block;font-size:17px;color:#e03a17}
+  .tw-fact span{font-size:13px;color:var(--muted)}
+  .region{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+  .region .rn{font-size:18px;font-weight:800}
+  .region .rn span{font-weight:500;color:var(--muted);font-size:16px;margin-left:4px}
+  .region .rd{font-size:15.5px;color:var(--ink2);margin-top:2px;line-height:1.5}
+  .foods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .food{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;text-align:center}
+  .food .ill{width:72px;height:72px;margin:0 auto 8px}
+  .food .fn{font-size:16px;font-weight:800;line-height:1.25}
+  .food .fz{font-size:13px;color:#e03a17;margin-top:3px;font-weight:600}
+  .food .fd{font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.45}
+
+  .team{background:linear-gradient(160deg,#1a2a4d,#101a33);color:#fff;border-radius:16px;padding:20px 18px;position:relative;overflow:hidden}
+  .team:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#ff461f}
+  .team .tm-name{font-size:20px;font-weight:800;line-height:1.25}
+  .team .tm-zh{font-size:15px;color:#ff7a5c;font-weight:700;letter-spacing:.06em;margin-top:2px}
+  .team p{font-size:15.5px;color:#d3d9e6;margin:10px 0 14px;line-height:1.5}
+  .team .tm-contact{font-size:15px;color:#fff;margin:-4px 0 14px;line-height:1.7}
+  .team .tm-contact a{color:#fff}
+  .tm-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tm-links a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:15px;color:#fff;
+    border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:11px 8px}
+  .tm-links a:first-child{background:#ff461f;border-color:#ff461f}
+
+  /* ---------- Info ---------- */
+  .facts{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .fact{display:flex;gap:14px;padding:16px 18px;border-top:1px solid var(--line)}
+  .fact:first-child{border-top:0}
+  .fact .fi{flex:0 0 28px;font-size:22px;line-height:1.3}
+  .fact .ft{font-weight:700;font-size:17px}
+  .fact .fd{font-size:16px;color:var(--ink2);margin-top:2px}
+  .flightbox{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;padding:4px 0}
+  .flightbox .c{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .flightbox .tm{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .flightbox .d{font-size:14px;color:var(--ink2)}
+  .flightbox .ar{font-size:20px;color:var(--brass)}
+  .fno{font-size:14px;font-weight:800;color:var(--brass);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  table.phr{width:100%;border-collapse:collapse}
+  table.phr td{padding:12px 4px;border-top:1px solid var(--line);vertical-align:middle}
+  table.phr tr:first-child td{border-top:0}
+  table.phr .zh{font-size:22px;font-weight:600;white-space:nowrap;padding-right:12px}
+  table.phr .en{font-size:16px}
+  table.phr .py{display:block;font-size:14px;color:var(--muted);font-style:italic}
+
+  footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 8px 0}
+  @media (min-width:700px){ nav{left:50%;right:auto;transform:translateX(-50%);width:640px;border-radius:16px 16px 0 0;border:1px solid var(--line)} }
+  @media print{ nav{display:none} section.panel{display:block !important;page-break-after:always} .tl li.past{opacity:1} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-top">
+    <img class="logo" src="data:image/png;base64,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" alt="Vienna Brass Connection">
+    <div class="tour">Taiwan Tour<br><b>2026</b></div>
+  </div>
+  <div class="hd-main">
+    <div class="welcome-zh">歡迎來到台灣</div>
+    <h1 class="welcome">Welcome<br>to Taiwan!</h1>
+    <div class="chips"><span>11–13 Dec</span><span>Miaoli</span><span>Taipei</span><span>Hsinchu</span></div>
+  </div>
+  <div class="offline-pill" id="offlinePill" hidden></div>
+  <div class="clock">🕐 Taiwan <b id="twclock">—</b> <i>·</i> Vienna <span id="viennaclock">—</span></div>
+</header>
+
+<main>
+
+<!-- =================== DAY 1 =================== -->
+<section class="panel" id="d11" data-date="2026-12-11">
+  <div class="dayno">Day 1 · Friday</div>
+  <h2>11 December</h2>
+  <p class="lead">Miaobei Arts Festival Performance</p>
+
+  <h3>Today at a glance</h3>
+  <div class="glance">
+    <div class="row"><div class="gt">05:35</div><div class="gx"><b>✈️ Arrival in Taiwan</b><small>China Airlines CI64</small></div></div>
+    <div class="row"><div class="gt">08:00</div><div class="gx"><b>Free time and rest</b><small>Until 14:00</small></div></div>
+    <div class="row hl"><div class="gt">15:00</div><div class="gx"><b>🚌 Transfer to Miaobei Arts Center</b></div></div>
+    <div class="row hl"><div class="gt">19:30</div><div class="gx"><b>🎺 Concert</b></div></div>
+    <div class="row"><div class="gt">22:00</div><div class="gx"><b>🚌 Depart for the hotel</b><small>Late-night snack at the hotel, 23:00</small></div></div>
+  </div>
+
+    <div class="bring"><div class="bt">🎒 What to bring today</div><ul>
+    <li>Your instrument and personal items</li>
+    <li>Luggage stays at the hotel</li>
+    <li>🚌 Coach: <span class="plate tba">Plate no. to be added</span></li></ul></div>
+
+  <h3>Venue</h3>
+  <div class="card venue">
+    <div class="vname">Miaobei Arts Center</div>
+    <div class="vzh">苗北藝文中心</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8B%97%E5%8C%97%E8%97%9D%E6%96%87%E4%B8%AD%E5%BF%83%20%E8%8B%97%E6%A0%97%E7%B8%A3%E7%AB%B9%E5%8D%97%E9%8E%AE%E5%85%AC%E5%9C%92%E8%B7%AF206%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+  <h3>Full schedule</h3>
+  <ul class="tl" data-day="2026-12-11">
+    <li data-s="05:35" data-e="06:00"><div class="t">05:35</div><div class="w"><span class="ic">✈️</span>Arrival in Taiwan<span class="n">China Airlines CI64</span></div></li>
+    <li data-s="06:00" data-e="06:30"><div class="t">~06:00</div><div class="w">Airport arrival procedures and meet the reception team</div></li>
+    <li class="bus" data-s="06:30" data-e="07:30"><div class="t">06:30<span>– 07:30</span></div><div class="w"><span class="ic">🚌</span>Transfer to the hotel</div></li>
+    <li data-s="06:30" data-e="10:00"><div class="t">06:30<span>– 10:00</span></div><div class="w">Hotel breakfast</div></li>
+    <li data-s="07:30" data-e="08:00"><div class="t">07:30<span>– 08:00</span></div><div class="w">Hotel check-in</div></li>
+    <li data-s="08:00" data-e="14:00"><div class="t">08:00<span>– 14:00</span></div><div class="w">Free time and rest</div></li>
+    <li data-s="14:00" data-e="14:50"><div class="t">14:00<span>– 14:50</span></div><div class="w"><span class="ic">🍽️</span>Meal</div></li>
+    <li class="bus" data-s="15:00" data-e="16:00"><div class="t">15:00<span>– 16:00</span></div><div class="w"><span class="ic">🚌</span>Transfer to Miaobei Arts Center</div></li>
+    <li class="key" data-s="16:30" data-e="18:30"><div class="t">16:30<span>– 18:30</span></div><div class="w">Rehearsal</div></li>
+    <li data-s="18:30" data-e="19:00"><div class="t">18:30<span>– 19:00</span></div><div class="w">Break</div></li>
+    <li data-s="19:00" data-e="19:30"><div class="t">19:00<span>– 19:30</span></div><div class="w">Warm-up backstage<span class="n">House opens / audience entry</span></div></li>
+    <li class="key" data-s="19:30" data-e="21:15"><div class="t">19:30<span>– 21:15</span></div><div class="w"><span class="ic">🎺</span>Concert</div></li>
+    <li data-s="21:15" data-e="21:20"><div class="t">21:15<span>– 21:20</span></div><div class="w">Prepare for post-concert meet-and-greet</div></li>
+    <li data-s="21:20" data-e="21:50"><div class="t">21:20<span>– 21:50</span></div><div class="w">Post-concert meet-and-greet</div></li>
+    <li class="bus" data-s="22:00" data-e="23:00"><div class="t">after<span>22:00</span></div><div class="w"><span class="ic">🚌</span>Depart for the hotel</div></li>
+    <li data-s="23:00" data-e="23:59"><div class="t">23:00</div><div class="w"><span class="ic">🌙</span>Late-night snack at the hotel</div></li>
+  </ul>
+
+  <p class="lead" style="font-size:15px;margin-top:14px">Breakfast is available at the hotel from 06:30 to 10:00; musicians may have breakfast at their convenience.</p>
+
+  <div class="stay">
+    <div class="vlabel">🏨 Accommodation</div>
+    <div class="vname">Lakeshore Hotel Hsinchu</div>
+    <div class="vzh">煙波大飯店新竹都會館</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%85%99%E6%B3%A2%E5%A4%A7%E9%A3%AF%E5%BA%97%E6%96%B0%E7%AB%B9%E9%83%BD%E6%9C%83%E9%A4%A8%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%B0%91%E7%94%9F%E8%B7%AF177%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+</section>
+
+<!-- =================== DAY 2 =================== -->
+<section class="panel" id="d12" data-date="2026-12-12">
+  <div class="dayno">Day 2 · Saturday</div>
+  <h2>12 December</h2>
+  <p class="lead">Taipei Concert Performance</p>
+
+  <h3>Today at a glance</h3>
+  <div class="glance">
+    <div class="row"><div class="gt">14:00</div><div class="gx"><b>🍽️ Lunch at a restaurant</b><small>Outside the hotel, arranged by the organizer</small></div></div>
+    <div class="row hl"><div class="gt">16:00</div><div class="gx"><b>🚌 Transfer to the National Concert Hall</b></div></div>
+    <div class="row hl"><div class="gt">19:30</div><div class="gx"><b>🎺 Concert</b></div></div>
+    <div class="row"><div class="gt">22:00</div><div class="gx"><b>🍚 Taiwanese braised pork rice</b><small>Walk to a nearby local eatery</small></div></div>
+    <div class="row"><div class="gt">23:00</div><div class="gx"><b>🚌 Return to the hotel</b></div></div>
+  </div>
+
+    <div class="bring"><div class="bt">🎒 What to bring today</div><ul>
+    <li>Your instrument and personal items</li>
+    <li>Luggage stays at the hotel</li>
+    <li>🚌 Coach: <span class="plate tba">Plate no. to be added</span></li></ul></div>
+
+  <h3>Venue</h3>
+  <div class="card venue">
+    <div class="vname">National Concert Hall, Taipei</div>
+    <div class="vzh">國家兩廳院 音樂廳</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9C%8B%E5%AE%B6%E9%9F%B3%E6%A8%82%E5%BB%B3%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%8D%80%E4%B8%AD%E5%B1%B1%E5%8D%97%E8%B7%AF21-1%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+  <h3>Full schedule</h3>
+  <ul class="tl" data-day="2026-12-12">
+    <li data-s="06:30" data-e="10:00"><div class="t">06:30<span>– 10:00</span></div><div class="w">Hotel breakfast</div></li>
+    <li data-s="14:00" data-e="16:00"><div class="t">14:00<span>– 16:00</span></div><div class="w"><span class="ic">🍽️</span>Lunch at a restaurant outside the hotel<span class="n">Arranged by the organizer</span></div></li>
+    <li class="bus" data-s="16:00" data-e="18:00"><div class="t">16:00<span>– 18:00</span></div><div class="w"><span class="ic">🚌</span>Transfer from hotel to Taipei National Concert Hall</div></li>
+    <li data-s="18:00" data-e="18:30"><div class="t">~18:00</div><div class="w">Arrival at the National Concert Hall</div></li>
+    <li class="key" data-s="18:30" data-e="19:00"><div class="t">18:30<span>– 19:00</span></div><div class="w">General rehearsal</div></li>
+    <li data-s="19:00" data-e="19:30"><div class="t">19:00<span>– 19:30</span></div><div class="w">Warm-up backstage<span class="n">House opens / audience entry</span></div></li>
+    <li class="key" data-s="19:30" data-e="21:15"><div class="t">19:30<span>– 21:15</span></div><div class="w"><span class="ic">🎺</span>Concert</div></li>
+    <li data-s="21:15" data-e="21:20"><div class="t">21:15<span>– 21:20</span></div><div class="w">Prepare for post-concert meet-and-greet</div></li>
+    <li data-s="21:20" data-e="21:50"><div class="t">21:20<span>– 21:50</span></div><div class="w">Post-concert meet-and-greet</div></li>
+    <li data-s="22:00" data-e="23:00"><div class="t">after<span>22:00</span></div><div class="w"><span class="ic">🍚</span>Walk to a nearby local eatery outside the concert hall to enjoy Taiwanese braised pork rice (Lu Rou Fan)<span class="n">Jin Feng · 金峰魯肉飯</span><a class="inline-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E5%B3%B0%E9%AD%AF%E8%82%89%E9%A3%AF%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%8D%80%E7%BE%85%E6%96%AF%E7%A6%8F%E8%B7%AF%E4%B8%80%E6%AE%B510%E8%99%9F" target="_blank" rel="noopener">📍 Map</a></div></li>
+    <li class="bus" data-s="23:00" data-e="23:59"><div class="t">~23:00</div><div class="w"><span class="ic">🚌</span>Return to the hotel</div></li>
+  </ul>
+
+  <p class="lead" style="font-size:15px;margin-top:14px">Breakfast is available at the hotel from 06:30 to 10:00; musicians may have breakfast at their convenience.</p>
+
+  <div class="stay">
+    <div class="vlabel">🏨 Accommodation</div>
+    <div class="vname">Lakeshore Hotel Hsinchu</div>
+    <div class="vzh">煙波大飯店新竹都會館</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%85%99%E6%B3%A2%E5%A4%A7%E9%A3%AF%E5%BA%97%E6%96%B0%E7%AB%B9%E9%83%BD%E6%9C%83%E9%A4%A8%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%B0%91%E7%94%9F%E8%B7%AF177%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+</section>
+
+<!-- =================== DAY 3 =================== -->
+<section class="panel" id="d13" data-date="2026-12-13">
+  <div class="dayno">Day 3 · Sunday</div>
+  <h2>13 December</h2>
+  <p class="lead">Masterclass &amp; Concert</p>
+
+  <div class="alert">
+    <span class="t">🧳 Important</span>
+    All musicians must check out and bring <b>all luggage</b> with them when departing the hotel. The group will travel <b>directly to Taoyuan International Airport</b> after dinner.
+  </div>
+
+  <h3>Today at a glance</h3>
+  <div class="glance">
+    <div class="row warn"><div class="gt">09:30</div><div class="gx"><b>🚌 Pick-up for masterclass instructors</b><small>Check out and bring all belongings</small></div></div>
+    <div class="row warn"><div class="gt">10:30</div><div class="gx"><b>🚌 Check-out &amp; transfer for all other musicians</b><small>Bring all luggage</small></div></div>
+    <div class="row hl"><div class="gt">14:30</div><div class="gx"><b>🎺 Concert</b></div></div>
+    <div class="row"><div class="gt">17:00</div><div class="gx"><b>🍽️ Group dinner</b><small>Hsinchu County Magistrate's Residence</small></div></div>
+    <div class="row"><div class="gt">20:00</div><div class="gx"><b>🚌 Coach to Taoyuan International Airport</b></div></div>
+    <div class="row hl"><div class="gt">23:35</div><div class="gx"><b>✈️ Departure · China Airlines CI63</b></div></div>
+  </div>
+
+    <div class="bring"><div class="bt">🧳 What to bring today</div><ul>
+    <li><b>All your luggage</b> — it goes on the coach with you</li>
+    <li>Your instrument and personal items</li>
+    <li>🚌 Coach: <span class="plate tba">Plate no. to be added</span></li></ul></div>
+
+  <h3>Venue</h3>
+  <div class="card venue">
+    <div class="vname">Hsinchu County Performing Arts Center</div>
+    <div class="vzh">新竹縣政府文化局 演藝廳</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E7%B8%A3%E6%94%BF%E5%BA%9C%E6%96%87%E5%8C%96%E5%B1%80%20%E6%BC%94%E8%97%9D%E5%BB%B3%20%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E7%B8%A3%E6%94%BF%E4%B9%9D%E8%B7%AF146%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+  <h3>Full schedule</h3>
+  <ul class="tl" data-day="2026-12-13">
+    <li data-s="06:30" data-e="10:00"><div class="t">06:30<span>– 10:00</span></div><div class="w">Hotel breakfast (at leisure)</div></li>
+    <li class="warn" data-s="09:30" data-e="10:00"><div class="t">09:30</div><div class="w"><span class="ic">🚌</span>Pick-up for 2–3 masterclass instructors and transfer to the venue<span class="n">Please check out, pack your luggage, and bring all belongings with you.</span></div></li>
+    <li class="key" data-s="10:00" data-e="11:30"><div class="t">10:00<span>– 11:30</span></div><div class="w">Masterclass<span class="n">Brass Chamber Music Masterclass</span></div></li>
+    <li class="warn" data-s="10:30" data-e="11:00"><div class="t">10:30<span>– 11:00</span></div><div class="w"><span class="ic">🚌</span>Check-out and transfer to the venue for the remaining musicians<span class="n">Please bring all luggage with you.</span></div></li>
+    <li class="key" data-s="11:30" data-e="12:00"><div class="t">11:30<span>– 12:00</span></div><div class="w">General rehearsal</div></li>
+    <li data-s="12:00" data-e="13:30"><div class="t">12:00<span>– 13:30</span></div><div class="w"><span class="ic">🍽️</span>Lunch</div></li>
+    <li data-s="13:30" data-e="14:00"><div class="t">13:30<span>– 14:00</span></div><div class="w">Break</div></li>
+    <li data-s="14:00" data-e="14:30"><div class="t">14:00<span>– 14:30</span></div><div class="w">Warm-up backstage<span class="n">House opens / audience entry</span></div></li>
+    <li class="key" data-s="14:30" data-e="16:15"><div class="t">14:30<span>– 16:15</span></div><div class="w"><span class="ic">🎺</span>Concert</div></li>
+    <li data-s="16:15" data-e="17:00"><div class="t">16:15<span>– 17:00</span></div><div class="w">Collect personal belongings and pack up</div></li>
+    <li class="key" data-s="17:00" data-e="20:00"><div class="t">17:00<span>– 20:00</span></div><div class="w"><span class="ic">🍽️</span>Group dinner at the Hsinchu County Magistrate's Residence<span class="n">Hosted by the Hsinchu County Magistrate, with Liu Suan-yung and his wife also attending (private gathering, not open to the public).</span></div></li>
+    <li class="bus" data-s="20:00" data-e="21:00"><div class="t">20:00<span>– 21:00</span></div><div class="w"><span class="ic">🚌</span>Transfer directly from the Magistrate's Residence to Taoyuan International Airport by coach</div></li>
+    <li data-s="21:00" data-e="23:00"><div class="t">21:00<span>– 23:00</span></div><div class="w">Airport check-in and boarding preparations</div></li>
+    <li class="key" data-s="23:35" data-e="23:59"><div class="t">23:35</div><div class="w"><span class="ic">✈️</span>Departure from Taiwan<span class="n">China Airlines CI63</span></div></li>
+  </ul>
+
+  <p class="lead" style="font-size:15px;margin-top:14px">Breakfast is available at the hotel from 06:30 to 10:00; musicians may have breakfast at their convenience.</p>
+
+  <div class="stay">
+    <div class="vlabel">✈️ Monday 14 December · 06:50</div>
+    <div class="vname">Arrival in Vienna</div>
+  </div>
+</section>
+
+<!-- =================== CONTACTS =================== -->
+<section class="panel" id="contacts">
+  <div class="dayno">Need help?</div>
+  <h2>Contacts</h2>
+  <p class="lead">If you need help at any time, please contact us.</p>
+  <div id="contactList" class="clist">
+    <div class="crow">
+      <div class="avatar">FL</div>
+      <div class="cinfo"><div class="cnm">Fang-yu Lin <span>林芳瑜</span></div><div class="crl">Tour interpreter</div><div class="cph missing">Phone to be added</div></div>
+      <div class="cbtn"><a class="ib call off" href="#" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ib off" href="#" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a></div>
+    </div>
+    <div class="crow">
+      <div class="avatar">WH</div>
+      <div class="cinfo"><div class="cnm">Wan-hsuan Hsieh <span>謝宛軒</span></div><div class="crl">Tour coordinator</div><div class="cph">0963-129038</div></div>
+      <div class="cbtn"><a class="ib call" href="tel:+886963129038" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ib" href="sms:+886963129038" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a></div>
+    </div>
+    <div class="crow">
+      <div class="avatar">CL</div>
+      <div class="cinfo"><div class="cnm">Chin-han Liu <span>劉金涵</span></div><div class="crl">Front of house</div><div class="cph missing">Phone to be added</div></div>
+      <div class="cbtn"><a class="ib call off" href="#" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ib off" href="#" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a></div>
+    </div>
+    <div class="crow">
+      <div class="avatar">CL</div>
+      <div class="cinfo"><div class="cnm">Christine Lee <span>李心瑀</span></div><div class="crl">Front of house</div><div class="cph">0975-076039</div></div>
+      <div class="cbtn"><a class="ib call" href="tel:+886975076039" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ib" href="sms:+886975076039" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a></div>
+    </div>
+    <div class="crow">
+      <div class="avatar">MT</div>
+      <div class="cinfo"><div class="cnm">Meng-ying Tsai <span>蔡孟盈</span></div><div class="crl">Stage &amp; technical</div><div class="cph missing">Phone to be added</div></div>
+      <div class="cbtn"><a class="ib call off" href="#" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ib off" href="#" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a></div>
+    </div>
+    <div class="crow">
+      <div class="avatar">FC</div>
+      <div class="cinfo"><div class="cnm">Fei-fan Chen <span>陳飛帆</span></div><div class="crl">Stage &amp; technical</div><div class="cph missing">Phone to be added</div></div>
+      <div class="cbtn"><a class="ib call off" href="#" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ib off" href="#" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a></div>
+    </div>
+    <div class="crow">
+      <div class="avatar">CC</div>
+      <div class="cinfo"><div class="cnm">Chih-yu Chang <span>張智育</span></div><div class="crl">Stage &amp; technical</div><div class="cph missing">Phone to be added</div></div>
+      <div class="cbtn"><a class="ib call off" href="#" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ib off" href="#" aria-label="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></a></div>
+    </div>
+  </div>
+
+  <h3>Emergency in Taiwan</h3>
+  <div class="sos">
+    <a href="tel:119"><b>119</b><span>Ambulance · Fire</span></a>
+    <a href="tel:110"><b>110</b><span>Police</span></a>
+  </div>
+  <p class="lead" style="margin-top:14px;font-size:16px">After calling, let Fang-yu know so she can help translate.</p>
+
+  <h3>Hospitals near the hotel (Hsinchu)</h3>
+  <div class="card">
+    <div class="near"><div class="nx"><b>Hsinchu MacKay Memorial Hospital</b><span>新竹馬偕紀念醫院 · 新竹市光復路二段690號</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E9%A6%AC%E5%81%95%E7%B4%80%E5%BF%B5%E9%86%AB%E9%99%A2%20%E6%96%B0%E7%AB%B9%E5%B8%82%E5%85%89%E5%BE%A9%E8%B7%AF%E4%BA%8C%E6%AE%B5690%E8%99%9F" target="_blank" rel="noopener">📍 Map</a></div>
+    <div class="near"><div class="nx"><b>NTU Hospital Hsinchu Branch</b><span>新竹臺大分院 · 新竹市經國路一段442巷25號 · 03-532-6151</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E8%87%BA%E5%A4%A7%E5%88%86%E9%99%A2%20%E6%96%B0%E7%AB%B9%E5%B8%82%E7%B6%93%E5%9C%8B%E8%B7%AF%E4%B8%80%E6%AE%B5442%E5%B7%B725%E8%99%9F" target="_blank" rel="noopener">📍 Map</a></div>
+    <p style="font-size:15px;color:var(--muted);margin:12px 0 0">Both have a 24-hour emergency room (急診). For minor needs, pharmacies and 24-hour convenience stores are all around the hotel.</p>
+  </div>
+</section>
+
+<!-- =================== ADDRESSES =================== -->
+<section class="panel" id="places">
+  <div class="dayno">For taxis</div>
+  <h2>Addresses</h2>
+  <p class="lead">Show the big Chinese text to the driver.</p>
+
+  <div class="taxi">
+    <div class="when">Hotel · 11 – 13 Dec</div>
+    <div class="en">Lakeshore Hotel Hsinchu</div>
+    <div class="zh">煙波大飯店<br>新竹都會館</div>
+    <div class="za">新竹市民生路177號</div>
+    <div class="ea">177 Minsheng Rd, Hsinchu City · <a href="tel:+88635427777">+886 3 542 7777</a></div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%85%99%E6%B3%A2%E5%A4%A7%E9%A3%AF%E5%BA%97%E6%96%B0%E7%AB%B9%E9%83%BD%E6%9C%83%E9%A4%A8%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%B0%91%E7%94%9F%E8%B7%AF177%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+  <div class="taxi">
+    <div class="when">Fri 11 Dec · Concert</div>
+    <div class="en">Miaobei Arts Center</div>
+    <div class="zh">苗北藝文中心</div>
+    <div class="za">苗栗縣竹南鎮公園路206號</div>
+    <div class="ea">206 Gongyuan Rd, Zhunan, Miaoli County</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8B%97%E5%8C%97%E8%97%9D%E6%96%87%E4%B8%AD%E5%BF%83%20%E8%8B%97%E6%A0%97%E7%B8%A3%E7%AB%B9%E5%8D%97%E9%8E%AE%E5%85%AC%E5%9C%92%E8%B7%AF206%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+  <div class="taxi">
+    <div class="when">Sat 12 Dec · Concert</div>
+    <div class="en">National Concert Hall, Taipei</div>
+    <div class="zh">國家兩廳院<br>音樂廳</div>
+    <div class="za">臺北市中正區中山南路21-1號</div>
+    <div class="ea">21-1 Zhongshan S. Rd, Zhongzheng Dist., Taipei</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9C%8B%E5%AE%B6%E9%9F%B3%E6%A8%82%E5%BB%B3%20%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%8D%80%E4%B8%AD%E5%B1%B1%E5%8D%97%E8%B7%AF21-1%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+  <div class="taxi">
+    <div class="when">Sun 13 Dec · Masterclass &amp; Concert</div>
+    <div class="en">Hsinchu County Performing Arts Center</div>
+    <div class="zh">新竹縣政府文化局<br>演藝廳</div>
+    <div class="za">新竹縣竹北市縣政九路146號</div>
+    <div class="ea">146 Xianzheng 9th Rd, Zhubei, Hsinchu County</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E7%B8%A3%E6%94%BF%E5%BA%9C%E6%96%87%E5%8C%96%E5%B1%80%20%E6%BC%94%E8%97%9D%E5%BB%B3%20%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E7%B8%A3%E6%94%BF%E4%B9%9D%E8%B7%AF146%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+  <div class="taxi">
+    <div class="when">Sun 13 Dec · Departure</div>
+    <div class="en">Taoyuan International Airport</div>
+    <div class="zh">桃園國際機場</div>
+    <div class="za">中華航空 China Airlines</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%83%E5%9C%92%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+
+</section>
+
+<!-- =================== TAIWAN =================== -->
+<section class="panel" id="taiwan">
+  <div class="dayno">Discover</div>
+  <h2>Taiwan</h2>
+  <p class="lead">A small island with a big appetite — for food, music and friendly conversation. Here is a little of what you will find on this tour.</p>
+
+  <div class="tw-intro">
+    <div class="tw-fact"><b>23 million</b><span>people</span></div>
+    <div class="tw-fact"><b>Mandarin</b><span>main language</span></div>
+    <div class="tw-fact"><b>NT$</b><span>currency</span></div>
+  </div>
+
+  <h3>Where you'll be</h3>
+  <div class="region">
+    <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6v6"/><path d="M28 12h8l-1 8h-6z"/><path d="M27 20h10l-1.5 8h-7z"/><path d="M26 28h12l-1.5 8h-9z"/><path d="M25 36h14l-1.5 8h-11z"/><path d="M24 44h16v12H24z"/><path d="M8 56h48"/><path d="M12 56V44h6v12M46 56V40h6v16"/></g><circle cx="32" cy="6" r="1.8" fill="#ff461f"/></svg>
+    <div><div class="rn">Taipei <span>台北</span></div><div class="rd">The capital. Home of Taipei 101 and lively night markets. The National Concert Hall stands on Liberty Square, beside the Chiang Kai-shek Memorial Hall.</div></div>
+  </div>
+  <div class="region">
+    <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6 22h30a7 7 0 1 0-7-7" stroke="#14213d"/><path d="M6 34h44a7 7 0 1 1-7 7" stroke="#ff461f"/><path d="M10 46h20a5 5 0 1 1-5 5" stroke="#14213d"/><path d="M14 28h12" stroke="#14213d"/></g></svg>
+    <div><div class="rn">Hsinchu <span>新竹</span></div><div class="rd">Known as the "Windy City" (風城). Strong autumn and winter winds dry its famous rice noodles. Today it is also Taiwan's high-tech hub. Your hotel is here.</div></div>
+  </div>
+  <div class="region">
+    <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 50l14-20 10 12 10-18 22 26z"/><path d="M14 36l4-6 4 5" stroke="#ff461f"/></g><circle cx="48" cy="14" r="5" fill="none" stroke="#ff461f" stroke-width="2.2"/></svg>
+    <div><div class="rn">Miaoli <span>苗栗</span></div><div class="rd">Green hills and the heartland of Hakka culture, with its own language, food and traditional tea.</div></div>
+  </div>
+
+  <h3>Food to try</h3>
+  <div class="foods">
+    <div class="food">
+      <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32h48a24 18 0 0 1-48 0z"/><path d="M24 54h16"/><path d="M14 32c2-9 10-13 18-13s16 4 18 13"/></g><g fill="#ff461f"><circle cx="24" cy="26" r="2.4"/><circle cx="31" cy="23" r="2.4"/><circle cx="37" cy="27" r="2.4"/><circle cx="28" cy="29" r="2"/></g><ellipse cx="42" cy="25" rx="5" ry="4" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="42" cy="25" r="2" fill="#f4b23e"/></svg>
+      <div class="fn">Braised Pork Rice</div><div class="fz">滷肉飯 · lǔ ròu fàn</div>
+      <div class="fd">Taiwan's comfort food. You'll try it on Saturday night!</div>
+    </div>
+    <div class="food">
+      <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h48v10a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M8 45h48"/><path d="M14 40c0-7 4-11 8-11s8 4 8 11"/><path d="M34 40c0-7 4-11 8-11s8 4 8 11"/><path d="M22 29v-3M42 29v-3"/></g><g stroke="#ff461f" stroke-width="2" stroke-linecap="round" fill="none"><path d="M20 15c2-3-2-5 0-8M30 13c2-3-2-5 0-8M40 15c2-3-2-5 0-8"/></g></svg>
+      <div class="fn">Soup Dumplings</div><div class="fz">小籠包 · xiǎo lóng bāo</div>
+      <div class="fd">Thin-skinned dumplings filled with hot broth. Bite gently!</div>
+    </div>
+    <div class="food">
+      <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30h48a24 18 0 0 1-48 0z"/><path d="M24 52h16"/><path d="M16 30c4-3 6 3 10 0s6 3 10 0 6 3 10 0"/></g><g fill="#ff461f"><rect x="18" y="22" width="9" height="6" rx="2"/><rect x="34" y="21" width="9" height="6" rx="2"/></g><path d="M46 24l2-4" stroke="#2f7a55" stroke-width="2.4" stroke-linecap="round"/><path d="M48 6L40 26M54 8L44 26" stroke="#14213d" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="fn">Beef Noodle Soup</div><div class="fz">牛肉麵 · niú ròu miàn</div>
+      <div class="fd">Slow-braised beef, rich broth and chewy noodles.</div>
+    </div>
+    <div class="food">
+      <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20h28l-4 36H22z"/><path d="M16 20h32"/><path d="M36 20l6-14"/><path d="M20 30h24" stroke="#d9a066"/></g><g fill="#14213d"><circle cx="26" cy="50" r="2.3"/><circle cx="32" cy="51" r="2.3"/><circle cx="38" cy="50" r="2.3"/><circle cx="29" cy="45" r="2.3"/><circle cx="35" cy="45" r="2.3"/></g></svg>
+      <div class="fn">Bubble Tea</div><div class="fz">珍珠奶茶 · zhēn zhū nǎi chá</div>
+      <div class="fd">Milk tea with chewy tapioca pearls — born in Taiwan.</div>
+    </div>
+    <div class="food">
+      <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="24" width="40" height="26" rx="4"/><path d="M12 32h40"/></g><g stroke="#ff461f" stroke-width="1.8" stroke-linecap="round"><path d="M20 36l6 10M28 36l6 10M36 36l6 10M44 36l2 4"/></g><g fill="none" stroke="#2f7a55" stroke-width="2.2" stroke-linecap="round"><path d="M32 24c-2-6-6-8-10-8M32 24c0-6 2-10 6-12M32 24c3-5 7-6 11-5"/></g></svg>
+      <div class="fn">Pineapple Cake</div><div class="fz">鳳梨酥 · fèng lí sū</div>
+      <div class="fd">Buttery pastry with pineapple filling. The classic gift to bring home.</div>
+    </div>
+    <div class="food">
+      <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32h48a24 18 0 0 1-48 0z"/><path d="M24 54h16"/><path d="M14 30c6-6 14 2 20-4s12 0 16-2" stroke="#d9c7a3"/><path d="M14 24c6-6 14 2 20-4s12 0 16-2" stroke="#d9c7a3"/></g><g fill="#fff" stroke="#14213d" stroke-width="2"><circle cx="24" cy="28" r="5"/><circle cx="36" cy="27" r="5"/></g><path d="M44 22h6" stroke="#2f7a55" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="fn">Rice Noodles &amp; Pork Balls</div><div class="fz">米粉 · 貢丸 · mǐ fěn · gòng wán</div>
+      <div class="fd">Hsinchu's own specialties, thanks to its famous wind.</div>
+    </div>
+  </div>
+
+  <h3>Good to know</h3>
+  <div class="facts">
+    <div class="fact"><div class="fi">🥢</div><div><div class="ft">Chopsticks</div><div class="fd">Don't stand them upright in a bowl of rice — rest them across the bowl instead.</div></div></div>
+    <div class="fact"><div class="fi">🙏</div><div><div class="ft">No tipping needed</div><div class="fd">Tipping is not expected in restaurants or taxis.</div></div></div>
+    <div class="fact"><div class="fi">😊</div><div><div class="ft">Say "xiè xie"</div><div class="fd">A thank-you in Mandarin always brings a smile.</div></div></div>
+    <div class="fact"><div class="fi">🥂</div><div><div class="ft">"Gān bēi!" means bottoms up</div><div class="fd">At a Taiwanese dinner, 乾杯 traditionally means emptying your glass. Prefer just a sip? Say "suí yì" (隨意) — "as you like". Hosts often walk around the tables to toast guests.</div></div></div>
+    <div class="fact"><div class="fi">🛵</div><div><div class="ft">Watch out for scooters</div><div class="fd">Taiwan has a lot of scooters, and they can appear from any side. Take extra care when crossing the street.</div></div></div>
+    <div class="fact"><div class="fi">🗑️</div><div><div class="ft">Few public bins</div><div class="fd">Rubbish bins are rare on the street. Keep your trash with you and drop it at a convenience store or the hotel.</div></div></div>
+    <div class="fact"><div class="fi">4️⃣</div><div><div class="ft">The unlucky number 4</div><div class="fd">"Four" (四, sì) sounds like "death" (死, sǐ), so some buildings skip the 4th floor in the lift.</div></div></div>
+  </div>
+</section>
+
+<!-- =================== INFO =================== -->
+<section class="panel" id="info">
+  <div class="dayno">Good to know</div>
+  <h2>Travel info</h2>
+
+  <h3>Your coach</h3>
+  <div class="card">
+    <div style="font-size:16px">Look for this licence plate:</div>
+    <div style="margin-top:8px"><span class="plate tba">Plate no. to be added</span></div>
+    <div style="font-size:15px;color:var(--muted);margin-top:10px">On 11 and 12 December, bring only your instrument and personal items. On 13 December, all luggage goes on the coach.</div>
+  </div>
+
+  <h3>Flights</h3>
+  <div class="card">
+    <div class="fno">Outbound · CI64</div>
+    <div class="flightbox">
+      <div><div class="c">Vienna</div><div class="tm">11:00</div><div class="d">Thu 10 Dec</div></div>
+      <div class="ar">✈︎</div>
+      <div><div class="c">Taipei</div><div class="tm">05:35</div><div class="d">Fri 11 Dec</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="fno">Return · CI63</div>
+    <div class="flightbox">
+      <div><div class="c">Taipei</div><div class="tm">23:35</div><div class="d">Sun 13 Dec</div></div>
+      <div class="ar">✈︎</div>
+      <div><div class="c">Vienna</div><div class="tm">06:50</div><div class="d">Mon 14 Dec</div></div>
+    </div>
+  </div>
+
+  <h3>Hotel</h3>
+  <div class="card venue">
+    <div class="vname">Lakeshore Hotel Hsinchu</div>
+    <div class="vzh">煙波大飯店新竹都會館</div>
+    <div class="vnote">11 – 13 December</div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%85%99%E6%B3%A2%E5%A4%A7%E9%A3%AF%E5%BA%97%E6%96%B0%E7%AB%B9%E9%83%BD%E6%9C%83%E9%A4%A8%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%B0%91%E7%94%9F%E8%B7%AF177%E8%99%9F" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+  </div>
+  <h3>Around the hotel</h3>
+  <p class="lead" style="font-size:16px">Within walking distance — handy for free time on Friday and Saturday.</p>
+  <div class="card">
+    <div class="near"><div class="nx"><b>Big City Mall</b><span>巨城購物中心 · a few minutes' walk · shops, food court, restaurants</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%A0%E6%9D%B1%E5%B7%A8%E5%9F%8E%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83%20%E6%96%B0%E7%AB%B9" target="_blank" rel="noopener">📍 Map</a></div>
+    <div class="near"><div class="nx"><b>Hsinchu Moat Park</b><span>護城河親水公園 · about 11 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E8%AD%B7%E5%9F%8E%E6%B2%B3%E8%A6%AA%E6%B0%B4%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">📍 Map</a></div>
+    <div class="near"><div class="nx"><b>East Gate</b><span>東門城 · historic city gate · about 15 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E6%9D%B1%E9%96%80%E5%9F%8E" target="_blank" rel="noopener">📍 Map</a></div>
+    <div class="near"><div class="nx"><b>City God Temple &amp; Night Market</b><span>新竹都城隍廟 · local snacks · about 18 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E9%83%BD%E5%9F%8E%E9%9A%8D%E5%BB%9F" target="_blank" rel="noopener">📍 Map</a></div>
+  </div>
+
+  <h3>Practical tips</h3>
+  <div class="facts">
+    <div class="fact"><div class="fi">🔌</div><div><div class="ft">Bring a plug adapter</div><div class="fd">110 V, US-style flat pins. Phone and laptop chargers work fine.</div></div></div>
+    <div class="fact"><div class="fi">🕐</div><div><div class="ft">Taiwan is 7 hours ahead</div><div class="fd">Of Vienna, in December.</div></div></div>
+    <div class="fact"><div class="fi">💵</div><div><div class="ft">Carry some cash</div><div class="fd">Currency is NT$ (TWD). Small eateries are often cash only.</div></div></div>
+    <div class="fact"><div class="fi">💧</div><div><div class="ft">Don't drink tap water</div><div class="fd">Bottled water is provided backstage.</div></div></div>
+    <div class="fact"><div class="fi">🧥</div><div><div class="ft">Weather: mild, can be windy</div><div class="fd">December averages around 21°C by day and 16°C at night. Bring a light jacket, especially for windy Hsinchu.</div></div></div>
+    <div class="fact"><div class="fi">🏪</div><div><div class="ft">7-Eleven &amp; FamilyMart</div><div class="fd">Everywhere, open 24 hours — snacks, drinks, SIM top-ups.</div></div></div>
+  </div>
+
+  <h3>A few words of Mandarin</h3>
+  <div class="card">
+    <table class="phr">
+      <tr><td class="zh">你好</td><td class="en">Hello<span class="py">nǐ hǎo</span></td></tr>
+      <tr><td class="zh">謝謝</td><td class="en">Thank you<span class="py">xiè xie</span></td></tr>
+      <tr><td class="zh">好吃</td><td class="en">Delicious!<span class="py">hǎo chī</span></td></tr>
+      <tr><td class="zh">乾杯</td><td class="en">Cheers!<span class="py">gān bēi</span></td></tr>
+      <tr><td class="zh">多少錢？</td><td class="en">How much?<span class="py">duō shǎo qián</span></td></tr>
+      <tr><td class="zh">廁所在哪裡？</td><td class="en">Where is the toilet?<span class="py">cè suǒ zài nǎ lǐ</span></td></tr>
+    </table>
+  </div>
+
+  <h3>Use it offline</h3>
+  <div class="card" style="font-size:16px">
+    Open this link once while you have Wi-Fi or data, and wait until the top of the page shows <b>✓ Saved for offline use</b>. After that, the guide opens from the same link even with no internet — on the coach, backstage, anywhere.
+    <div style="margin-top:10px">Tip: add it to your home screen to open it like an app.<br><b>iPhone (Safari):</b> Share → <i>Add to Home Screen</i><br><b>Android (Chrome):</b> ⋮ → <i>Add to Home screen</i></div>
+    <div style="margin-top:10px;color:var(--muted);font-size:15px">Map buttons always need a data connection.</div>
+  </div>
+
+  <h3>Your local team</h3>
+  <div class="team">
+    <div class="tm-name">Taiwan Youth Wind Orchestra</div>
+    <div class="tm-zh">臺灣青年管樂團 · TYWO · since 2009</div>
+    <p>The Taichung-based wind orchestra whose team is looking after you on this tour. Follow us — we'd love to share photos from these three days!</p>
+    <div class="tm-contact">✉️ <a href="mailto:taiwanyouthband@gmail.com">taiwanyouthband@gmail.com</a><br>📞 0963-129038 (Wan-hsuan)</div>
+    <div class="tm-links">
+      <a href="https://www.tywo2009.com/" target="_blank" rel="noopener">🌐 Website</a>
+      <a href="https://www.facebook.com/taiwanyouthband" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/taiwanyouthwindorchestra" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/user/taiwanyouthband" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+
+  <footer>Schedule may change — please follow staff instructions on the day.</footer>
+</section>
+
+</main>
+
+<nav id="tabs">
+  <button data-tab="d11"><span class="dn">11</span><span class="l">Fri</span></button>
+  <button data-tab="d12"><span class="dn">12</span><span class="l">Sat</span></button>
+  <button data-tab="d13"><span class="dn">13</span><span class="l">Sun</span></button>
+  <button data-tab="contacts"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="l">Contacts</span></button>
+  <button data-tab="places"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="l">Places</span></button>
+  <button data-tab="taiwan"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="l">Taiwan</span></button>
+  <button data-tab="info"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg><span class="l">Info</span></button>
+</nav>
+
+<script>
+
+
+/* ====== Tabs ====== */
+const tabs = document.querySelectorAll('#tabs button');
+function show(id, fromClick){
+  tabs.forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.toggle('active', p.id===id));
+  if(fromClick){ try{ history.replaceState(null,'',location.pathname+location.search+'#'+id); }catch(e){} }
+  window.scrollTo(0,0);
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab,true)));
+window.addEventListener('load',()=>window.scrollTo(0,0));
+
+/* ====== Clocks + "Now" ====== */
+function at(offsetH){ return new Date(Date.now() + offsetH*3600e3); }
+function tw(){ const d=at(8); return {date:d.toISOString().slice(0,10), mins:d.getUTCHours()*60+d.getUTCMinutes(), hm:d.toISOString().slice(11,16)}; }
+const toMin = s => { const [h,m]=s.split(':').map(Number); return h*60+m; };
+
+function tick(){
+  const now = tw();
+  document.getElementById('twclock').textContent = now.hm;
+  document.getElementById('viennaclock').textContent = at(1).toISOString().slice(11,16);
+  document.querySelectorAll('ul.tl').forEach(ul=>{
+    const day = ul.dataset.day; let marked=false;
+    ul.querySelectorAll('li').forEach(li=>{
+      li.classList.remove('now','past');
+      li.querySelectorAll('.badge.now').forEach(b=>b.remove());
+      if(day < now.date){ li.classList.add('past'); return; }
+      if(day > now.date) return;
+      const s=toMin(li.dataset.s), e=toMin(li.dataset.e);
+      if(now.mins >= e) li.classList.add('past');
+      else if(now.mins >= s && !marked){
+        li.classList.add('now'); marked=true;
+        const b=document.createElement('span'); b.className='badge now'; b.textContent='Now';
+        li.querySelector('.t').appendChild(b);
+      }
+    });
+  });
+}
+tick(); setInterval(tick, 30000);
+
+(function(){
+  const h = location.hash.slice(1);
+  if(h && document.getElementById(h)) return show(h);
+  const today = tw().date;
+  const p = document.querySelector(`section.panel[data-date="${today}"]`);
+  show(p ? p.id : (today > '2026-12-13' ? 'd13' : 'd11'));
+})();
+
+/* ====== Offline support (PWA) ====== */
+(function(){
+  const pill = document.getElementById('offlinePill');
+  function show(text, ok){ pill.textContent = text; pill.classList.toggle('ok', !!ok); pill.hidden = false; }
+  if(!('serviceWorker' in navigator)) return;
+  try{
+    if(!navigator.onLine) show('📴 Offline mode', true);
+    else show('⏳ Saving for offline use…');
+    navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+      show(navigator.onLine ? '✓ Saved for offline use' : '📴 Offline mode — saved copy', true);
+    }).catch(()=>{ pill.hidden = true; });
+    window.addEventListener('offline',()=>show('📴 Offline mode — saved copy', true));
+    window.addEventListener('online',()=>show('✓ Saved for offline use', true));
+  }catch(e){ pill.hidden = true; }
+})();
+</script>
+</body>
+</html>
