@@ -206,6 +206,12 @@
   .ib.wa svg{width:21px;height:21px}
   .ib.off{opacity:.3;pointer-events:none}
 
+  .cvsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cvs{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink)}
+  .cvs b{display:block;font-size:18px;font-weight:800}
+  .cvs span{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
+  .cvs i{display:block;font-style:normal;font-size:13px;font-weight:700;color:#ff461f;margin-top:8px}
+
   /* ---------- Taxi cards ---------- */
   .taxi{background:#fff;border:2px solid var(--brass);border-radius:16px;padding:20px 18px;margin-bottom:14px}
   .taxi .when{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
@@ -521,6 +527,12 @@
 
 <!-- =================== ADDRESSES =================== -->
 <section class="panel" id="places">
+  <div class="dayno">Nearby</div>
+  <h2>Convenience stores</h2>
+  <p class="lead">Open 24 hours and everywhere in Taiwan — snacks, drinks, coffee, ATMs, phone top-ups. Tap a store to find the nearest one on Google Maps.</p>
+  <div class="cvsgrid"><a class="cvs" href="https://www.google.com/maps/search/?api=1&amp;query=7-Eleven" target="_blank" rel="noopener"><b>7-ELEVEN</b><span>統一超商 · 7-11</span><i>Find nearest →</i></a><a class="cvs" href="https://www.google.com/maps/search/?api=1&amp;query=FamilyMart%20%E5%85%A8%E5%AE%B6" target="_blank" rel="noopener"><b>FamilyMart</b><span>全家便利商店</span><i>Find nearest →</i></a><a class="cvs" href="https://www.google.com/maps/search/?api=1&amp;query=Hi-Life%20%E8%90%8A%E7%88%BE%E5%AF%8C" target="_blank" rel="noopener"><b>Hi-Life</b><span>萊爾富</span><i>Find nearest →</i></a><a class="cvs" href="https://www.google.com/maps/search/?api=1&amp;query=OK%20mart%20OK%E8%B6%85%E5%95%86" target="_blank" rel="noopener"><b>OK mart</b><span>OK超商</span><i>Find nearest →</i></a></div>
+  <p style="font-size:14px;color:var(--muted);margin:10px 0 26px">Needs a data connection. Allow Google Maps to use your location for the best results.</p>
+
   <div class="dayno">For taxis</div>
   <h2>Addresses</h2>
   <p class="lead">Show the big Chinese text to the driver.</p>
@@ -698,7 +710,7 @@
     <div class="fact"><div class="fi">💵</div><div><div class="ft">Carry some cash</div><div class="fd">Currency is NT$ (TWD). Small eateries are often cash only.</div></div></div>
     <div class="fact"><div class="fi">💧</div><div><div class="ft">Don't drink tap water</div><div class="fd">Bottled water is provided backstage.</div></div></div>
     <div class="fact"><div class="fi">🧥</div><div><div class="ft">Weather: mild, can be windy</div><div class="fd">December averages around 21°C by day and 16°C at night. Bring a light jacket, especially for windy Hsinchu.</div></div></div>
-    <div class="fact"><div class="fi">🏪</div><div><div class="ft">7-Eleven &amp; FamilyMart</div><div class="fd">Everywhere, open 24 hours — snacks, drinks, SIM top-ups.</div></div></div>
+    <div class="fact"><div class="fi">🏪</div><div><div class="ft">Convenience stores</div><div class="fd">7-Eleven, FamilyMart (全家), Hi-Life (萊爾富) and OK mart are everywhere, open 24 hours. Find the nearest one in the Places tab.</div></div></div>
   </div>
 
   <h3>A few words of Mandarin</h3>
