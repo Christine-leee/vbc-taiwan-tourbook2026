@@ -212,6 +212,17 @@
   .cvs span{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
   .cvs i{display:block;font-style:normal;font-size:13px;font-weight:700;color:#ff461f;margin-top:8px}
 
+  .places{display:flex;flex-direction:column;gap:10px}
+  .place{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;align-items:flex-start}
+  .place img{width:104px;height:78px;object-fit:cover;border-radius:10px;flex:0 0 104px}
+  .place .px{flex:1;min-width:0}
+  .place .px b{display:block;font-size:16.5px;line-height:1.3}
+  .place .px span{display:block;font-size:14px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .place .px span.tag24{display:inline-block;color:#fff;font-size:11px;margin:0 0 0 4px;line-height:1.4}
+  .pact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pmap{font-size:13.5px;font-weight:800;color:#fff !important;background:var(--ink);border-radius:999px;padding:5px 11px;text-decoration:none}
+  .pact .menulink{margin-top:0;font-size:13.5px;padding:5px 11px}
+
   /* ---------- Taxi cards ---------- */
   .taxi{background:#fff;border:2px solid var(--brass);border-radius:16px;padding:20px 18px;margin-bottom:14px}
   .taxi .when{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
@@ -695,15 +706,12 @@
   </div>
   <h3>Around the hotel</h3>
   <p class="lead" style="font-size:16px">Within walking distance — handy for free time on Friday and Saturday.</p>
-  <div class="card">
-    <div class="near"><div class="nx"><b>歐爹 All Day Kitchen <span class="tag24">24 h</span></b><span>Breakfast, brunch &amp; simple meals around the clock — perfect for jet lag or a late snack. Near Big City Mall · 新竹市東區民族路79號</span><a class="menulink" href="menu.html">🍽 English menu →</a></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AD%90%E7%88%B9%E5%85%A8%E6%97%A5%E6%97%A9%E5%8D%88%E9%A4%90%20%E5%B7%A8%E5%9F%8E%E5%BA%97%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E6%B0%91%E6%97%8F%E8%B7%AF79%E8%99%9F" target="_blank" rel="noopener">📍 Map</a></div>
-    <div class="near"><div class="nx"><b>Big City Mall</b><span>巨城購物中心 · a few minutes' walk · shops, food court, restaurants</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%A0%E6%9D%B1%E5%B7%A8%E5%9F%8E%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83%20%E6%96%B0%E7%AB%B9" target="_blank" rel="noopener">📍 Map</a></div>
-    <div class="near"><div class="nx"><b>Hsinchu Moat Park</b><span>護城河親水公園 · about 11 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E8%AD%B7%E5%9F%8E%E6%B2%B3%E8%A6%AA%E6%B0%B4%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">📍 Map</a></div>
-    <div class="near"><div class="nx"><b>East Gate</b><span>東門城 · historic city gate · about 15 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E6%9D%B1%E9%96%80%E5%9F%8E" target="_blank" rel="noopener">📍 Map</a></div>
-    <div class="near"><div class="nx"><b>Dongmen Market</b><span>東門市場 · a century-old market reborn — traditional stalls by day, young cafés, ramen and izakaya by night · about 15–20 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E6%9D%B1%E9%96%80%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener">📍 Map</a></div>
-    <div class="near"><div class="nx"><b>City God Temple &amp; Night Market</b><span>新竹都城隍廟 · local snacks · about 18 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E9%83%BD%E5%9F%8E%E9%9A%8D%E5%BB%9F" target="_blank" rel="noopener">📍 Map</a></div>
-    <div class="near"><div class="nx"><b>Hsinchu Railway Station</b><span>新竹火車站 · completed in 1913, Taiwan's oldest station building still in use — a Baroque-style landmark · about 18 min walk</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E7%81%AB%E8%BB%8A%E7%AB%99%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E4%B8%AD%E8%8F%AF%E8%B7%AF%E4%BA%8C%E6%AE%B5445%E8%99%9F" target="_blank" rel="noopener">📍 Map</a></div>
-    <div class="near"><div class="nx"><b>Hsinchu Glass Museum</b><span>新竹市玻璃工藝博物館 · Hsinchu is Taiwan's "glass city" · in Hsinchu Park · Tue–Sun 09:00–17:00 (closed Mon) · NT$50 · short taxi ride</span></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E5%B8%82%E7%8E%BB%E7%92%83%E5%B7%A5%E8%97%9D%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E6%9D%B1%E5%A4%A7%E8%B7%AF%E4%B8%80%E6%AE%B52%E8%99%9F" target="_blank" rel="noopener">📍 Map</a></div>
+  <div class="places">
+    <div class="place"><img src="images/near/odie.jpg" alt="" loading="lazy"><div class="px"><b>歐爹 All Day Kitchen <span class="tag24">24 h</span></b><span>Breakfast, brunch &amp; simple meals around the clock — perfect for jet lag or a late snack. Near Big City Mall · 新竹市東區民族路79號</span><div class="pact"><a class="pmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AD%90%E7%88%B9%E5%85%A8%E6%97%A5%E6%97%A9%E5%8D%88%E9%A4%90%20%E5%B7%A8%E5%9F%8E%E5%BA%97%20%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E6%B0%91%E6%97%8F%E8%B7%AF79%E8%99%9F" target="_blank" rel="noopener">📍 Map</a><a class="menulink" href="menu.html">🍽 English menu →</a></div></div></div>
+    <div class="place"><img src="images/near/bigcity.jpg" alt="" loading="lazy"><div class="px"><b>Big City Mall</b><span>巨城購物中心 · a few minutes' walk · shops, food court, restaurants, cinema</span><div class="pact"><a class="pmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%A0%E6%9D%B1%E5%B7%A8%E5%9F%8E%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83%20%E6%96%B0%E7%AB%B9" target="_blank" rel="noopener">📍 Map</a></div></div></div>
+    <div class="place"><img src="images/near/moat.jpg" alt="" loading="lazy"><div class="px"><b>Hsinchu Moat Park</b><span>護城河親水公園 · a green waterside walk through the old town · about 11 min walk</span><div class="pact"><a class="pmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E8%AD%B7%E5%9F%8E%E6%B2%B3%E8%A6%AA%E6%B0%B4%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">📍 Map</a></div></div></div>
+    <div class="place"><img src="images/near/eastgate.jpg" alt="" loading="lazy"><div class="px"><b>East Gate</b><span>東門城 · Hsinchu's historic city gate, the heart of the old town · about 15 min walk</span><div class="pact"><a class="pmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E6%9D%B1%E9%96%80%E5%9F%8E" target="_blank" rel="noopener">📍 Map</a></div></div></div>
+    <div class="place"><img src="images/near/temple.jpg" alt="" loading="lazy"><div class="px"><b>City God Temple &amp; Night Market</b><span>新竹都城隍廟 · ornate temple surrounded by local snack stalls · about 18 min walk</span><div class="pact"><a class="pmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E7%AB%B9%E9%83%BD%E5%9F%8E%E9%9A%8D%E5%BB%9F" target="_blank" rel="noopener">📍 Map</a></div></div></div>
   </div>
 
   <h3>Practical tips</h3>
