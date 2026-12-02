@@ -1,9 +1,10 @@
 /* VBC Taiwan Tour 2026 — offline support
    When you update index.html, change the version below so phones fetch the new copy. */
-const CACHE = 'vbc-taiwan-v4';
+const CACHE = 'vbc-taiwan-v5';
 const FILES = [
   './',
   './index.html',
+  './menu.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -31,8 +32,9 @@ self.addEventListener('fetch', event => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
+        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req, { ignoreSearch: true })
+          .then(hit => hit || caches.match('./index.html')))
     );
     return;
   }
