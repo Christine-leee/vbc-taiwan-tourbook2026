@@ -1,12 +1,12 @@
 /* VBC Taiwan Tour 2026 — offline support
    When you update index.html, change the version below so phones fetch the new copy. */
-const CACHE = 'vbc-taiwan-v14';
+const CACHE = 'vbc-taiwan-v15';
 const FILES = [
   './',
   './index.html',
   './menu.html',
   './images/miaobei.jpg',
-  './images/nch.jpg',
+  './images/nch.jpg','./images/liberty.jpg',
   './images/hsinchu.jpg',
   './images/hotel.jpg',
   './images/sign.jpg',
